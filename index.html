@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio de Fotos</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #03000b;
+      --text: #fff7ff;
+      --muted: #c7b8ff;
+
+      --cyan: #00ffd5;
+      --green: #00ff9d;
+      --pink: #ff2bd6;
+      --purple: #7a2cff;
+      --orange: #ff3b00;
+      --yellow: #ffe600;
+
+      --neon: var(--cyan);
+      --neon-soft: rgba(0, 255, 213, 0.32);
+      --neon-faint: rgba(255, 43, 214, 0.12);
+
+      --glass: rgba(10, 4, 28, 0.58);
+      --glass-strong: rgba(255, 43, 214, 0.18);
+      --border: rgba(0, 255, 213, 0.38);
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(0, 255, 157, 0.32), transparent 28%),
+        radial-gradient(circle at 82% 26%, rgba(255, 43, 214, 0.28), transparent 30%),
+        radial-gradient(circle at 78% 82%, rgba(255, 59, 0, 0.30), transparent 28%),
+        radial-gradient(circle at 28% 86%, rgba(122, 44, 255, 0.28), transparent 34%),
+        linear-gradient(135deg, #020008 0%, #090016 42%, #010007 100%);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 1px, transparent 1.7px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.65) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(0, 255, 213, 0.7) 0 1px, transparent 1.6px);
+      background-size: 120px 120px, 190px 190px, 260px 260px;
+      background-position: 0 0, 55px 90px, 120px 40px;
+      opacity: 0.62;
+      mask-image: radial-gradient(circle at center, black, transparent 76%);
+      animation: starsDrift 38s linear infinite;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -28%;
+      pointer-events: none;
+      background:
+        conic-gradient(
+          from 120deg,
+          transparent 0deg,
+          rgba(0, 255, 213, 0.18) 35deg,
+          rgba(255, 230, 0, 0.18) 62deg,
+          rgba(255, 59, 0, 0.22) 86deg,
+          rgba(255, 43, 214, 0.18) 128deg,
+          transparent 170deg,
+          rgba(122, 44, 255, 0.20) 230deg,
+          rgba(0, 255, 157, 0.18) 280deg,
+          transparent 360deg
+        );
+      filter: blur(48px);
+      opacity: 0.78;
+      mix-blend-mode: screen;
+      animation: ambientGlow 16s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes ambientGlow {
+      from {
+        transform: rotate(0deg) scale(1.08);
+      }
+
+      to {
+        transform: rotate(360deg) scale(1.08);
+      }
+    }
+
+    @keyframes starsDrift {
+      from {
+        background-position: 0 0, 55px 90px, 120px 40px;
+      }
+
+      to {
+        background-position: 160px 260px, -110px 310px, 280px -180px;
+      }
+    }
+
+    @keyframes neonWaves {
+      0% {
+        transform: translate3d(-3%, -2%, 0) rotate(-4deg) scale(1.02);
+      }
+
+      100% {
+        transform: translate3d(4%, 3%, 0) rotate(5deg) scale(1.08);
+      }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .page::before {
+      content: "";
+      position: fixed;
+      inset: -18%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.72;
+      mix-blend-mode: screen;
+      filter: blur(10px) saturate(1.45);
+      background:
+        radial-gradient(
+          ellipse at 8% 18%,
+          transparent 0 30%,
+          rgba(255, 230, 0, 0.72) 33%,
+          rgba(255, 59, 0, 0.82) 36%,
+          rgba(255, 43, 214, 0.55) 39%,
+          transparent 44%
+        ),
+        radial-gradient(
+          ellipse at 87% 72%,
+          transparent 0 27%,
+          rgba(0, 255, 157, 0.80) 31%,
+          rgba(0, 255, 213, 0.72) 35%,
+          rgba(122, 44, 255, 0.48) 39%,
+          transparent 45%
+        ),
+        linear-gradient(
+          118deg,
+          transparent 18%,
+          rgba(255, 43, 214, 0.26) 42%,
+          rgba(255, 59, 0, 0.24) 48%,
+          rgba(255, 230, 0, 0.20) 52%,
+          transparent 66%
+        );
+      animation: neonWaves 10s ease-in-out infinite alternate;
+    }
+
+    .header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 22px clamp(18px, 4vw, 56px);
+      text-align: center;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .brand h1 {
+      font-size: clamp(1.35rem, 3vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      text-shadow:
+        0 0 14px rgba(0, 255, 213, 0.58),
+        0 0 28px rgba(255, 43, 214, 0.32),
+        0 0 46px rgba(255, 59, 0, 0.22);
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-shadow: 0 0 14px rgba(0, 255, 213, 0.28);
+    }
+
+    .counter {
+      position: absolute;
+      right: clamp(18px, 4vw, 56px);
+      top: 50%;
+      transform: translateY(-50%);
+      min-width: 84px;
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--text);
+      box-shadow:
+        0 0 20px rgba(0, 255, 213, 0.16),
+        inset 0 0 18px rgba(255, 43, 214, 0.08);
+    }
+
+    .slider {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 clamp(14px, 4vw, 56px);
+    }
+
+    .photo-frame {
+      position: relative;
+      width: min(92vw, 42vh, 520px);
+      aspect-ratio: 9 / 16;
+      border-radius: clamp(18px, 3vw, 34px);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 25% 20%, rgba(0, 255, 213, 0.12), transparent 38%),
+        radial-gradient(circle at 80% 85%, rgba(255, 43, 214, 0.14), transparent 42%),
+        #03000b;
+      box-shadow:
+        0 24px 90px rgba(0, 0, 0, 0.82),
+        0 0 38px rgba(0, 255, 213, 0.22),
+        0 0 70px rgba(255, 43, 214, 0.16);
+      border: 1px solid var(--border);
+      transition:
+        width 0.45s ease,
+        aspect-ratio 0.45s ease,
+        box-shadow 0.35s ease,
+        transform 0.35s ease;
+    }
+
+    .photo-frame.is-portrait {
+      width: min(92vw, 42vh, 520px);
+      aspect-ratio: 9 / 16;
+    }
+
+    .photo-frame.is-landscape {
+      width: min(92vw, 1050px);
+      aspect-ratio: 16 / 9;
+    }
+
+    .photo-frame.is-square {
+      width: min(88vw, 68vh, 720px);
+      aspect-ratio: 1 / 1;
+    }
+
+    .photo-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow:
+        inset 0 -130px 120px rgba(0, 0, 0, 0.42),
+        inset 0 0 80px rgba(0, 255, 213, 0.08);
+    }
+
+    .photo-frame::before {
+      content: "Clic para ampliar";
+      position: absolute;
+      left: 50%;
+      bottom: 82px;
+      z-index: 7;
+      transform: translateX(-50%) translateY(12px);
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(5, 0, 16, 0.55);
+      backdrop-filter: blur(14px);
+      color: var(--text);
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow:
+        0 0 20px rgba(0, 255, 213, 0.25),
+        0 0 30px rgba(255, 43, 214, 0.18);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .photo-frame:hover::before {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .photo-frame:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 30px 100px rgba(0, 0, 0, 0.88),
+        0 0 54px rgba(0, 255, 213, 0.34),
+        0 0 92px rgba(255, 43, 214, 0.24),
+        0 0 120px rgba(255, 59, 0, 0.14);
+    }
+
+    .photo-frame:hover .slide.active {
+      transform: scale(1.035);
+      filter: brightness(1.08) saturate(1.16) contrast(1.04);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      background:
+        radial-gradient(circle at center, rgba(255, 43, 214, 0.12), transparent 42%),
+        #03000b;
+      opacity: 0;
+      transform: scale(1.015);
+      transition: opacity 0.45s ease, transform 0.45s ease, filter 0.45s ease;
+      user-select: none;
+      -webkit-user-drag: none;
+      cursor: pointer;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .controls {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      padding: 0 clamp(18px, 5vw, 72px);
+    }
+
+    .nav-button {
+      pointer-events: auto;
+      width: clamp(46px, 5vw, 62px);
+      height: clamp(46px, 5vw, 62px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      color: white;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow:
+        0 0 20px rgba(0, 255, 213, 0.16),
+        inset 0 0 18px rgba(255, 43, 214, 0.08);
+    }
+
+    .nav-button:hover {
+      transform: scale(1.08);
+      background:
+        linear-gradient(
+          135deg,
+          rgba(0, 255, 213, 0.18),
+          rgba(255, 43, 214, 0.20),
+          rgba(255, 59, 0, 0.16)
+        );
+      box-shadow:
+        0 0 26px rgba(0, 255, 213, 0.34),
+        0 0 42px rgba(255, 43, 214, 0.22);
+    }
+
+    .dots {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      max-width: min(88vw, 720px);
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(5, 0, 16, 0.48);
+      backdrop-filter: blur(16px);
+      box-shadow:
+        0 0 20px rgba(0, 255, 213, 0.16),
+        inset 0 0 18px rgba(255, 43, 214, 0.08);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .dot.active {
+      width: 28px;
+      background: linear-gradient(90deg, var(--green), var(--cyan), var(--pink), var(--orange));
+      box-shadow:
+        0 0 14px rgba(0, 255, 213, 0.6),
+        0 0 24px rgba(255, 43, 214, 0.35);
+    }
+
+    .footer {
+      position: relative;
+      z-index: 10;
+      padding: 18px clamp(18px, 4vw, 56px) 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 255, 213, 0.16), transparent 34%),
+        radial-gradient(circle at 80% 80%, rgba(255, 43, 214, 0.18), transparent 36%),
+        rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(14px);
+    }
+
+    .fullscreen.active {
+      display: flex;
+    }
+
+    .fullscreen img {
+      max-width: 94vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 18px;
+      box-shadow:
+        0 28px 90px rgba(0, 0, 0, 0.88),
+        0 0 44px rgba(0, 255, 213, 0.30),
+        0 0 76px rgba(255, 43, 214, 0.22);
+      border: 1px solid var(--border);
+    }
+
+    .fullscreen-close {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 101;
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      color: white;
+      font-size: 30px;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow:
+        0 0 20px rgba(0, 255, 213, 0.16),
+        inset 0 0 18px rgba(255, 43, 214, 0.08);
+    }
+
+    .fullscreen-close:hover {
+      transform: scale(1.08);
+      background:
+        linear-gradient(
+          135deg,
+          rgba(0, 255, 213, 0.18),
+          rgba(255, 43, 214, 0.20),
+          rgba(255, 59, 0, 0.16)
+        );
+      box-shadow:
+        0 0 26px rgba(0, 255, 213, 0.34),
+        0 0 42px rgba(255, 43, 214, 0.22);
+    }
+
+    .loading {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center;
+      padding: 24px;
+      z-index: 4;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        overflow: hidden;
+      }
+
+      .header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 18px;
+      }
+
+      .brand h1 {
+        max-width: 100%;
+      }
+
+      .counter {
+        position: static;
+        transform: none;
+        margin-top: 8px;
+      }
+
+      .photo-frame {
+        border-radius: 22px;
+      }
+
+      .photo-frame.is-portrait {
+        width: min(92vw, 40vh, 430px);
+        aspect-ratio: 9 / 16;
+      }
+
+      .photo-frame.is-landscape {
+        width: min(94vw, 640px);
+        aspect-ratio: 16 / 9;
+      }
+
+      .photo-frame.is-square {
+        width: min(88vw, 58vh, 430px);
+        aspect-ratio: 1 / 1;
+      }
+
+      .controls {
+        padding: 0 20px;
+      }
+
+      .nav-button {
+        background: rgba(5, 0, 16, 0.48);
+      }
+
+      .dots {
+        bottom: 16px;
+        gap: 5px;
+        padding: 8px 10px;
+      }
+
+      .dot {
+        width: 6px;
+        height: 6px;
+      }
+
+      .dot.active {
+        width: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand">
+        <h1>Juan Daniel Vanegas Mayorquin</h1>
+        <p>Portafolio Fotográfico 2026</p>
+      </div>
+
+      <div class="counter" id="counter">1/18</div>
+    </header>
+
+    <main class="slider" id="slider">
+      <section class="photo-frame is-portrait" id="photoFrame">
+        <p class="loading" id="loading">Cargando fotos...</p>
+
+        <div class="dots" id="dots"></div>
+      </section>
+
+      <div class="controls">
+        <button class="nav-button" id="prev" aria-label="Foto anterior">&#8249;</button>
+        <button class="nav-button" id="next" aria-label="Foto siguiente">&#8250;</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      © 2026 CCLS. Todos los derechos reservados.
+    </footer>
+  </div>
+
+  <div class="fullscreen" id="fullscreen">
+    <button class="fullscreen-close" id="fullscreenClose" aria-label="Cerrar foto ampliada">&times;</button>
+    <img id="fullscreenImage" src="" alt="Foto ampliada" />
+  </div>
+
+  <script>
+    const counter = document.getElementById('counter');
+    const prevButton = document.getElementById('prev');
+    const nextButton = document.getElementById('next');
+    const dotsContainer = document.getElementById('dots');
+    const photoFrame = document.getElementById('photoFrame');
+    const fullscreen = document.getElementById('fullscreen');
+    const fullscreenImage = document.getElementById('fullscreenImage');
+    const fullscreenClose = document.getElementById('fullscreenClose');
+    const loading = document.getElementById('loading');
+
+    const CONFIG = {
+      githubUser: 'jdvanegasm',
+      githubRepo: 'photography_college_portfolio',
+      photosFolder: 'photos'
+    };
+
+    let slides = [];
+    let dots = [];
+    let currentIndex = 0;
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    function getRepoInfo() {
+      const hostUser = window.location.hostname.split('.')[0];
+      const repoFromPath = window.location.pathname.split('/').filter(Boolean)[0];
+
+      return {
+        user: CONFIG.githubUser || hostUser,
+        repo: CONFIG.githubRepo || repoFromPath || `${hostUser}.github.io`
+      };
+    }
+
+    function isPhoto(fileName) {
+      return /\.(jpe?g|png|webp|gif)$/i.test(fileName);
+    }
+
+    function sortPhotos(a, b) {
+      return a.name.localeCompare(b.name, undefined, {
+        numeric: true,
+        sensitivity: 'base'
+      });
+    }
+
+    function getImageOrientation(img) {
+      const ratio = img.naturalWidth / img.naturalHeight;
+
+      if (ratio > 1.12) return 'landscape';
+      if (ratio < 0.88) return 'portrait';
+      return 'square';
+    }
+
+    function applyFrameOrientation(img) {
+      if (!img || !img.naturalWidth || !img.naturalHeight) return;
+
+      const orientation = img.dataset.orientation || getImageOrientation(img);
+
+      photoFrame.classList.remove('is-portrait', 'is-landscape', 'is-square');
+      photoFrame.classList.add(`is-${orientation}`);
+    }
+
+    async function loadPhotos() {
+      const { user, repo } = getRepoInfo();
+      const apiUrl = `https://api.github.com/repos/${user}/${repo}/contents/${CONFIG.photosFolder}`;
+
+      try {
+        const response = await fetch(apiUrl);
+        if (!response.ok) throw new Error('No se pudo leer la carpeta de fotos.');
+
+        const files = await response.json();
+        const photos = files
+          .filter((file) => file.type === 'file' && isPhoto(file.name))
+          .sort(sortPhotos);
+
+        if (!photos.length) {
+          loading.textContent = 'No se encontraron fotos en la carpeta photos.';
+          counter.textContent = '0/0';
+          return;
+        }
+
+        loading.remove();
+
+        photos.forEach((photo, index) => {
+          const img = document.createElement('img');
+          img.className = `slide${index === 0 ? ' active' : ''}`;
+          img.src = photo.download_url;
+          img.alt = `Foto ${index + 1}`;
+
+          img.addEventListener('load', () => {
+            img.dataset.orientation = getImageOrientation(img);
+
+            if (index === currentIndex) {
+              applyFrameOrientation(img);
+            }
+          }, { once: true });
+
+          photoFrame.insertBefore(img, dotsContainer);
+
+          const dot = document.createElement('button');
+          dot.className = `dot${index === 0 ? ' active' : ''}`;
+          dot.setAttribute('aria-label', `Ir a la foto ${index + 1}`);
+          dot.addEventListener('click', () => showSlide(index));
+          dotsContainer.appendChild(dot);
+        });
+
+        slides = Array.from(document.querySelectorAll('.slide'));
+        dots = Array.from(document.querySelectorAll('.dot'));
+
+        showSlide(0);
+      } catch (error) {
+        loading.textContent = 'No se pudieron cargar las fotos. Revisa el nombre del repositorio y la carpeta photos.';
+        counter.textContent = '0/0';
+        console.error(error);
+      }
+    }
+
+    function showSlide(index) {
+      if (!slides.length || !dots.length) return;
+
+      if (slides[currentIndex]) slides[currentIndex].classList.remove('active');
+      if (dots[currentIndex]) dots[currentIndex].classList.remove('active');
+
+      currentIndex = (index + slides.length) % slides.length;
+
+      const activeSlide = slides[currentIndex];
+
+      activeSlide.classList.add('active');
+      dots[currentIndex].classList.add('active');
+      counter.textContent = `${currentIndex + 1}/${slides.length}`;
+
+      if (activeSlide.complete && activeSlide.naturalWidth) {
+        activeSlide.dataset.orientation = activeSlide.dataset.orientation || getImageOrientation(activeSlide);
+        applyFrameOrientation(activeSlide);
+      } else {
+        activeSlide.addEventListener('load', () => {
+          activeSlide.dataset.orientation = getImageOrientation(activeSlide);
+
+          if (slides[currentIndex] === activeSlide) {
+            applyFrameOrientation(activeSlide);
+          }
+        }, { once: true });
+      }
+
+      if (fullscreen.classList.contains('active')) {
+        fullscreenImage.src = activeSlide.src;
+      }
+    }
+
+    function showPrevious() {
+      showSlide(currentIndex - 1);
+    }
+
+    function showNext() {
+      showSlide(currentIndex + 1);
+    }
+
+    function openFullscreen() {
+      if (!slides.length) return;
+
+      fullscreenImage.src = slides[currentIndex].src;
+      fullscreen.classList.add('active');
+    }
+
+    function closeFullscreen() {
+      fullscreen.classList.remove('active');
+      fullscreenImage.src = '';
+    }
+
+    prevButton.addEventListener('click', showPrevious);
+    nextButton.addEventListener('click', showNext);
+
+    photoFrame.addEventListener('click', (event) => {
+      if (event.target.classList.contains('slide')) {
+        openFullscreen();
+      }
+    });
+
+    fullscreenClose.addEventListener('click', closeFullscreen);
+
+    fullscreen.addEventListener('click', (event) => {
+      if (event.target === fullscreen) {
+        closeFullscreen();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeFullscreen();
+      if (event.key === 'ArrowLeft') showPrevious();
+      if (event.key === 'ArrowRight') showNext();
+    });
+
+    photoFrame.addEventListener('touchstart', (event) => {
+      touchStartX = event.changedTouches[0].screenX;
+    });
+
+    photoFrame.addEventListener('touchend', (event) => {
+      touchEndX = event.changedTouches[0].screenX;
+      handleSwipe();
+    });
+
+    function handleSwipe() {
+      const distance = touchStartX - touchEndX;
+
+      if (Math.abs(distance) < 50) return;
+
+      if (distance > 0) {
+        showNext();
+      } else {
+        showPrevious();
+      }
+    }
+
+    loadPhotos();
+  </script>
+</body>
+</html>
